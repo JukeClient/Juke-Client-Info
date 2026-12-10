@@ -176,11 +176,6 @@ p, ul, ol { margin: 0; }
   text-decoration: none;
   transition: color .14s ease, background-color .14s ease, border-color .14s ease;
 }
-.site-nav a:hover {
-  border-color: var(--line);
-  background: var(--surface);
-  color: var(--text);
-}
 .nav-more { position: relative; }
 .nav-more summary {
   display: block;
@@ -196,12 +191,6 @@ p, ul, ol { margin: 0; }
   transition: color .14s ease, background-color .14s ease, border-color .14s ease;
 }
 .nav-more summary::-webkit-details-marker { display: none; }
-.nav-more summary:hover,
-.nav-more[open] summary {
-  border-color: var(--line);
-  background: var(--surface);
-  color: var(--text);
-}
 .nav-more-menu {
   position: absolute;
   top: calc(100% + 6px);
@@ -217,6 +206,12 @@ p, ul, ol { margin: 0; }
   box-shadow: var(--shadow);
 }
 .nav-more-menu a { padding: 7px 9px; }
+.nav-more[open] summary,
+.nav-more:has([aria-current="page"]) summary {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
 .rail-button {
   display: inline-flex;
   width: 32px;
@@ -229,11 +224,6 @@ p, ul, ol { margin: 0; }
   background: transparent;
   color: var(--text-soft);
   transition: color .14s ease, background-color .14s ease, border-color .14s ease;
-}
-.rail-button:hover:not([aria-disabled="true"]) {
-  border-color: var(--line-strong);
-  background: var(--surface-hover);
-  color: var(--accent);
 }
 .header-actions { display: inline-flex; align-items: center; gap: 8px; }
 .theme-select {
@@ -250,7 +240,6 @@ p, ul, ol { margin: 0; }
   line-height: 1.25;
   transition: border-color .16s ease, background-color .16s ease;
 }
-.theme-select:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line-strong)); }
 .theme-select:focus { border-color: var(--accent); background: var(--surface); }
 .nav-toggle { display: none; }
 /* Without JavaScript there is no saved theme to apply and no rail state to
@@ -278,20 +267,10 @@ html:not(.js) .rail-tools { display: none; }
   text-decoration: none;
   transition: background-color .14s ease, border-color .14s ease, color .14s ease, transform .14s ease;
 }
-.button:hover:not([aria-disabled="true"]) {
-  border-color: var(--line-strong);
-  background: var(--surface-hover);
-  color: var(--text);
-}
 .button:active:not([aria-disabled="true"]) { transform: translateY(1px) scale(.99); }
 .button.primary {
   border-color: transparent;
   background: var(--accent);
-  color: var(--accent-ink);
-}
-.button.primary:hover:not([aria-disabled="true"]) {
-  border-color: transparent;
-  background: var(--accent-strong);
   color: var(--accent-ink);
 }
 /* The not-yet-available CTA keeps the launcher's muted Play-button look.
@@ -304,10 +283,6 @@ html:not(.js) .rail-tools { display: none; }
   filter: saturate(.65);
 }
 .button .ui-icon { width: 16px; height: 16px; }
-.rail-button:hover .ui-icon,
-.button:not(.primary):hover .ui-icon,
-.nav-toggle:hover .ui-icon { color: var(--accent); }
-.button.primary:hover .ui-icon { color: var(--accent-ink); }
 
 .panel {
   min-width: 0;
@@ -364,7 +339,6 @@ html:not(.js) .rail-tools { display: none; }
 .section-heading h2 { font-size: 22px; }
 .section-lead { margin-top: 8px; color: var(--muted); font-size: 12px; }
 .section-lead a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-.section-lead a:hover { text-decoration-thickness: 2px; }
 .sticky-heading { position: sticky; top: 88px; }
 
 /* Features — launcher cards: fixed radius, quiet borders, accent on hover. */
@@ -382,7 +356,6 @@ html:not(.js) .rail-tools { display: none; }
   background: var(--surface);
   transition: border-color .14s ease, background-color .14s ease;
 }
-.feature-card:hover { border-color: var(--line-strong); }
 .feature-icon {
   display: grid;
   width: 34px;
@@ -415,11 +388,9 @@ html:not(.js) .rail-tools { display: none; }
   background: var(--surface);
   transition: border-color .14s ease, background-color .14s ease;
 }
-.detail-card:hover { border-color: color-mix(in srgb, var(--accent) 48%, var(--line)); }
 .detail-card h3 { font-size: 16px; }
 .detail-card p { margin-top: 10px; color: var(--text-soft); font-size: 13px; }
 .detail-card a { display: inline-block; margin-top: 14px; color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-.detail-card a:hover { text-decoration-thickness: 2px; }
 .version-line { display: flex; align-items: baseline; gap: 8px; }
 .version-line span {
   padding: 3px 8px;
@@ -457,11 +428,6 @@ html:not(.js) .rail-tools { display: none; }
   transition: color .14s ease, background-color .14s ease, border-color .14s ease;
 }
 .faq-list summary::-webkit-details-marker { display: none; }
-.faq-list summary:hover {
-  border-color: var(--line);
-  background: var(--surface);
-  color: var(--text);
-}
 .faq-list details[open] summary {
   border-color: var(--line);
   background: var(--surface);
@@ -495,7 +461,6 @@ html:not(.js) .rail-tools { display: none; }
   font-size: 12px;
 }
 .faq-list a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
-.faq-list a:hover { text-decoration-thickness: 2px; }
 
 /* Community */
 .community-section { padding-block: 72px; }
@@ -554,7 +519,6 @@ html:not(.js) .social-scroller::-webkit-scrollbar { display: block; }
   text-decoration: none;
   -webkit-user-drag: none;
 }
-.social-card:hover { border-color: color-mix(in srgb, var(--accent) 48%, var(--line)); background: var(--surface-raised); }
 .social-card:focus-visible { outline-offset: -3px; }
 .social-icon {
   display: grid;
@@ -567,7 +531,6 @@ html:not(.js) .social-scroller::-webkit-scrollbar { display: block; }
   color: var(--accent);
   transition: color .14s ease, background-color .14s ease, border-color .14s ease;
 }
-.social-card:hover .social-icon { border-color: var(--line-strong); background: var(--surface-hover); }
 .brand-logo { width: 30px; height: 30px; fill: currentColor; stroke: none; }
 .social-copy strong { display: block; font-size: 15px; font-weight: 600; }
 .social-copy > span {
@@ -593,7 +556,6 @@ html:not(.js) .social-scroller::-webkit-scrollbar { display: block; }
   text-decoration: none;
   transition: color .14s ease, background-color .14s ease, border-color .14s ease;
 }
-.footer-inner nav a:hover { border-color: var(--line); background: var(--surface); color: var(--text); }
 .site-nav a[aria-current="page"],
 .footer-inner nav a[aria-current="page"] {
   border-color: var(--line);
@@ -635,7 +597,6 @@ html:not(.js) .social-scroller::-webkit-scrollbar { display: block; }
 .prose ul, .prose ol { padding-left: 20px; }
 .prose li + li { margin-top: 8px; }
 .prose a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-.prose a:hover { text-decoration-thickness: 2px; }
 .prose-back { margin-top: 28px; }
 .check-list, .prose-list { list-style: none; padding: 0; }
 .check-list li, .prose-list li { position: relative; padding-left: 28px; }
@@ -691,7 +652,6 @@ html:not(.js) .social-scroller::-webkit-scrollbar { display: block; }
 .table-wrap tbody th { width: 30%; color: var(--text); font-weight: 650; }
 .table-wrap tbody td { color: var(--text-soft); }
 .table-wrap tbody tr { transition: background-color .14s ease; }
-.table-wrap tbody tr:hover { background: var(--surface-hover); }
 .table-wrap tr:last-child > * { border-bottom: 0; }
 .table-note {
   display: block;
@@ -747,6 +707,57 @@ html.theme-ready :is(
   .table-note, .error-panel > p:not(.eyebrow)
 ) {
   transition: color 180ms ease;
+}
+
+/* Hover styling is limited to devices with a real pointer. Touch browsers
+   emulate :hover on tap, which otherwise leaves cards and rows stuck in their
+   hover state until the next tap. */
+@media (hover: hover) and (pointer: fine) {
+  .site-nav a:hover {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .nav-more summary:hover {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .rail-button:hover:not([aria-disabled="true"]) {
+    border-color: var(--line-strong);
+    background: var(--surface-hover);
+    color: var(--accent);
+  }
+  .theme-select:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line-strong)); }
+  .button:hover:not([aria-disabled="true"]) {
+    border-color: var(--line-strong);
+    background: var(--surface-hover);
+    color: var(--text);
+  }
+  .button.primary:hover:not([aria-disabled="true"]) {
+    border-color: transparent;
+    background: var(--accent-strong);
+    color: var(--accent-ink);
+  }
+  .rail-button:hover .ui-icon,
+  .button:not(.primary):hover .ui-icon,
+  .nav-toggle:hover .ui-icon { color: var(--accent); }
+  .button.primary:hover .ui-icon { color: var(--accent-ink); }
+  .section-lead a:hover { text-decoration-thickness: 2px; }
+  .feature-card:hover { border-color: var(--line-strong); }
+  .detail-card:hover { border-color: color-mix(in srgb, var(--accent) 48%, var(--line)); }
+  .detail-card a:hover { text-decoration-thickness: 2px; }
+  .faq-list summary:hover {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .faq-list a:hover { text-decoration-thickness: 2px; }
+  .social-card:hover { border-color: color-mix(in srgb, var(--accent) 48%, var(--line)); background: var(--surface-raised); }
+  .social-card:hover .social-icon { border-color: var(--line-strong); background: var(--surface-hover); }
+  .footer-inner nav a:hover { border-color: var(--line); background: var(--surface); color: var(--text); }
+  .prose a:hover { text-decoration-thickness: 2px; }
+  .table-wrap tbody tr:hover { background: var(--surface-hover); }
 }
 
 @media (max-width: 860px) {
@@ -828,6 +839,28 @@ html.theme-ready :is(
   .error-page { padding: 56px 0; }
   .error-panel { padding: 28px 20px; }
   .error-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Windows High Contrast can remove background fills, so restore visible
+   borders and focus rings for the controls that rely on them. */
+@media (forced-colors: active) {
+  .site-nav a,
+  .footer-inner nav a,
+  .nav-more summary,
+  .faq-list summary,
+  .theme-select,
+  .button,
+  .social-card,
+  .feature-card,
+  .detail-card,
+  .error-panel { border-color: ButtonBorder; }
+  .site-nav a[aria-current="page"],
+  .footer-inner nav a[aria-current="page"],
+  .nav-more[open] summary,
+  .nav-more:has([aria-current="page"]) summary,
+  .faq-list details[open] summary { border-color: Highlight; color: CanvasText; }
+  .hero-note::before { background: CanvasText; }
+  :focus-visible { outline-color: Highlight; }
 }
 
 @media (prefers-reduced-motion: reduce) {

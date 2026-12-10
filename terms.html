@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light" aria-keyshortcuts="S">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,8 +27,8 @@
   <link rel="icon" href="assets/juke-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="styles.css">
-  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="styles.css?v=20261210a">
+  <script src="theme-init.js?v=20261210a"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,9 +41,17 @@
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html" aria-current="page">Terms</a>
-        <a href="changelog.html">Changelog</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#questions">Questions</a>
+        <a href="index.html#community">Community</a>
+        <details class="nav-more">
+          <summary>More</summary>
+          <div class="nav-more-menu">
+            <a href="privacy.html">Privacy</a>
+            <a href="terms.html" aria-current="page">Terms</a>
+            <a href="changelog.html">Changelog</a>
+          </div>
+        </details>
       </nav>
       <div class="header-actions">
         <div class="theme-control">
@@ -64,7 +72,7 @@
   <main id="main">
     <div class="container">
       <article class="prose">
-        <p class="eyebrow">Effective <time datetime="2026-11-20">20 November 2026</time></p>
+        <p class="eyebrow">Effective <time datetime="2026-12-10">10 December 2026</time></p>
         <h1>Terms</h1>
         <p class="prose-lead">These terms cover the Juke Client launcher and this website. They describe the current development build; a final version will be published with the first public release. By using the launcher or this site, you agree to them where applicable. If you do not agree, please do not use them.</p>
 
@@ -85,7 +93,7 @@
         <p>Do not use Juke Client or this website to break the law, violate Mojang's or Microsoft's terms, or break the rules of a server you play on. Do not use it to distribute malware, harass or impersonate people, cheat on servers, interfere with other users or with the services we rely on, or upload content you have no right to share. Do not probe, scrape or overload this website. You are responsible for your own conduct and for anything you choose to download or install through the launcher.</p>
 
         <h2>Downloads and updates</h2>
-        <p>Use only official distribution channels: this website once downloads open, or the <a href="https://github.com/JukeClient/Juke-Client-Releases/releases/latest" target="_blank" rel="noopener noreferrer">Juke Client releases repository<span class="visually-hidden"> (opens in a new tab)</span></a>. Update manifests are public and installers are verified with a minisign key before installation. Copies distributed by other parties are not supported. We may change, suspend or discontinue features or builds at any time; the <a href="changelog.html">changelog</a> records what changed.</p>
+        <p>Use only official distribution channels: this website once downloads open, or the <a href="https://github.com/JukeClient/Juke-Client-Releases/releases" target="_blank" rel="noopener noreferrer">Juke Client releases repository<span class="visually-hidden"> (opens in a new tab)</span></a>. Update manifests are public and installers are verified with a minisign key before installation. Copies distributed by other parties are not supported. We may change, suspend or discontinue features or builds at any time; the <a href="changelog.html">changelog</a> records what changed.</p>
 
         <h2>Data and third-party services</h2>
         <p>The launcher stores settings, profiles, logs and similar data on your device. This website has no accounts, cookies, forms or analytics. Network requests go to the providers needed for sign-in, game and runtime downloads, loaders, mod catalogs, release news and update checks; those services have their own terms and privacy policies. See the <a href="privacy.html">Privacy page</a> for the exact list and for how to remove local data.</p>
@@ -117,6 +125,6 @@
     </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=20261210a" defer></script>
 </body>
 </html>

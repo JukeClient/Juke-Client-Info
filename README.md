@@ -1,6 +1,6 @@
 # Juke Client website
 
-The public information site for **Juke Client**, an independent Minecraft: Java Edition launcher for Windows. macOS and Linux are planned.
+The public information site for **Juke Client**, an independent Minecraft: Java Edition launcher for Windows. macOS and Linux are planned. This folder is the source for the public `Juke-Client-Info` repository.
 
 - Website: <https://jukeclient.github.io/Juke-Client-Info/>
 - Releases: <https://github.com/JukeClient/Juke-Client-Releases>
@@ -8,7 +8,7 @@ The public information site for **Juke Client**, an independent Minecraft: Java 
 
 ## About this repository
 
-This repository contains the static, dependency-free website. It has no build step, no runtime dependencies and no analytics. The launcher itself is proprietary; this repository holds project information only.
+This repository contains the static, dependency-free website. It has no build step, no runtime dependencies and no analytics. The launcher itself is proprietary; this site holds project information only.
 
 ## Preview locally
 

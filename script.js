@@ -43,14 +43,6 @@
     }
   }
 
-  function clearTheme() {
-    try {
-      localStorage.removeItem(storageKey);
-    } catch (error) {
-      /* No saved choice to remove if storage is blocked. */
-    }
-  }
-
   function systemTheme() {
     return colorPreference && colorPreference.matches ? "dark" : "light";
   }
@@ -166,28 +158,10 @@
   if (themeSelect) {
     themeSelect.addEventListener("change", function () {
       const mode = themeSelect.value;
-      if (mode === "system") {
-        clearTheme();
-      } else {
-        saveTheme(mode);
-      }
+      saveTheme(mode);
       applyTheme(resolveTheme(mode), mode, true, true);
     });
   }
-
-  /* S resets to the system choice from anywhere except form fields, which keep
-     their native keyboard behavior (including the theme select itself). */
-  document.addEventListener("keydown", function (event) {
-    if (event.key !== "s" && event.key !== "S") return;
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    const target = event.target;
-    const tag = target instanceof Element ? target.tagName : "";
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" ||
-        (target instanceof HTMLElement && target.isContentEditable)) return;
-    event.preventDefault();
-    clearTheme();
-    applyTheme(systemTheme(), "system", true, true);
-  });
 
   function onPreferenceChange() {
     if (!storedTheme()) applyTheme(systemTheme(), "system", true, true);
@@ -265,6 +239,16 @@
       navMore.open = false;
       const summary = navMore.querySelector("summary");
       if (summary) summary.focus();
+    });
+
+    /* Tab can move focus out of the details element without closing it. */
+    navMore.addEventListener("focusout", function (event) {
+      if (!navMore.open) return;
+      const next = event.relatedTarget;
+      if (next instanceof Node && navMore.contains(next)) return;
+      window.setTimeout(function () {
+        if (!navMore.contains(document.activeElement)) navMore.open = false;
+      }, 0);
     });
   }
 

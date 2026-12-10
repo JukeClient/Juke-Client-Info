@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light" aria-keyshortcuts="S">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,8 +27,8 @@
   <link rel="icon" href="assets/juke-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="stylesheet" href="styles.css">
-  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="styles.css?v=20261210a">
+  <script src="theme-init.js?v=20261210a"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,9 +41,17 @@
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
-        <a href="privacy.html" aria-current="page">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="changelog.html">Changelog</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#questions">Questions</a>
+        <a href="index.html#community">Community</a>
+        <details class="nav-more">
+          <summary>More</summary>
+          <div class="nav-more-menu">
+            <a href="privacy.html" aria-current="page">Privacy</a>
+            <a href="terms.html">Terms</a>
+            <a href="changelog.html">Changelog</a>
+          </div>
+        </details>
       </nav>
       <div class="header-actions">
         <div class="theme-control">
@@ -64,7 +72,7 @@
   <main id="main">
     <div class="container">
       <article class="prose">
-        <p class="eyebrow">Last updated <time datetime="2026-11-20">20 November 2026</time></p>
+        <p class="eyebrow">Last updated <time datetime="2026-12-10">10 December 2026</time></p>
         <h1>Privacy</h1>
         <p class="prose-lead">This page explains what the Juke Client launcher and this website store locally, which services they contact, and how to remove that data. It describes the current development build; final terms will be published with the first public release.</p>
 
@@ -131,7 +139,7 @@
             </tbody>
           </table>
         </div>
-        <p>The update request exposes your IP address to GitHub and includes the launcher version and target platform. It contains no identifier of our own, no profile, world or game data. If you accept an update, the installer is verified with a Juke Client minisign key before installation.</p>
+        <p>The update request exposes your IP address to GitHub and includes the launcher version and target platform. It contains no identifier of our own, no profile, world or game data. If you accept an update, the installer is verified with a Juke Client minisign key before installation. The startup check runs every time the launcher starts and currently has no setting to turn it off; the manual <strong>Check for updates</strong> button is optional.</p>
 
         <h2>What is not sent</h2>
         <ul class="check-list">
@@ -175,6 +183,6 @@
     </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=20261210a" defer></script>
 </body>
 </html>
