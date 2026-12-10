@@ -20,6 +20,8 @@ py -m http.server 8000
 
 Then open `http://localhost:8000/index.html`.
 
+The branded `404.html` uses absolute `/Juke-Client-Info/` paths, so check it on the deployed site; a server rooted at `site/` cannot resolve those paths.
+
 ## Trademarks
 
 "Minecraft" is a trademark of Mojang Synergies AB. Juke Client is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
