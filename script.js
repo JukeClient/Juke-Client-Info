@@ -176,7 +176,7 @@
   }
 
   /* S resets to the system choice from anywhere except form fields, which keep
-     their native keyboard behaviour (including the theme select itself). */
+     their native keyboard behavior (including the theme select itself). */
   document.addEventListener("keydown", function (event) {
     if (event.key !== "s" && event.key !== "S") return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -243,6 +243,28 @@
 
     window.addEventListener("resize", function () {
       if (window.innerWidth > 640) closeNav(false);
+    });
+  }
+
+  const navMore = document.querySelector(".nav-more");
+  if (navMore) {
+    document.addEventListener("pointerdown", function (event) {
+      if (!navMore.open) return;
+      if (!(event.target instanceof Element)) return;
+      if (!navMore.contains(event.target)) navMore.open = false;
+    });
+
+    navMore.addEventListener("click", function (event) {
+      if (event.target instanceof Element && event.target.closest("a")) {
+        navMore.open = false;
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || !navMore.open) return;
+      navMore.open = false;
+      const summary = navMore.querySelector("summary");
+      if (summary) summary.focus();
     });
   }
 

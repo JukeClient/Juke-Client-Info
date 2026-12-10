@@ -181,6 +181,42 @@ p, ul, ol { margin: 0; }
   background: var(--surface);
   color: var(--text);
 }
+.nav-more { position: relative; }
+.nav-more summary {
+  display: block;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 590;
+  line-height: 1.25;
+  list-style: none;
+  transition: color .14s ease, background-color .14s ease, border-color .14s ease;
+}
+.nav-more summary::-webkit-details-marker { display: none; }
+.nav-more summary:hover,
+.nav-more[open] summary {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+.nav-more-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 60;
+  display: grid;
+  min-width: 140px;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
+}
+.nav-more-menu a { padding: 7px 9px; }
 .rail-button {
   display: inline-flex;
   width: 32px;
@@ -558,6 +594,12 @@ html:not(.js) .social-scroller::-webkit-scrollbar { display: block; }
   transition: color .14s ease, background-color .14s ease, border-color .14s ease;
 }
 .footer-inner nav a:hover { border-color: var(--line); background: var(--surface); color: var(--text); }
+.site-nav a[aria-current="page"],
+.footer-inner nav a[aria-current="page"] {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
 .footer-bottom {
   margin-top: 24px;
   padding-top: 14px;
@@ -726,6 +768,18 @@ html.theme-ready :is(
     border-bottom: 1px solid var(--line);
   }
   .site-nav a { padding: 10px 0; }
+  .nav-more { position: static; }
+  .nav-more summary { padding: 10px 0; }
+  .nav-more-menu {
+    position: static;
+    min-width: 0;
+    margin: 2px 0 4px 12px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .nav-more-menu a { padding: 8px 0; }
   .nav-toggle { display: none; }
   html.js .site-nav {
     position: absolute;
