@@ -40,13 +40,40 @@ html[data-theme="dark"] {
   --line-strong: rgba(255, 255, 255, .18);
   --text: #ededed;
   --text-soft: #bcbcbc;
-  --muted: #969696;
+  --muted: #a3a3a3;
   --accent: #d3935c;
-  --accent-strong: #ad7043;
+  --accent-strong: #c08050;
   --accent-ink: #28190f;
   --danger: #ef8e82;
   --success: #9acb9a;
   --shadow: 0 16px 40px rgba(0, 0, 0, .2);
+}
+
+/* Without JavaScript theme-init.js cannot set data-theme, but the screenshot
+   <source> elements still follow prefers-color-scheme. Mirror the dark tokens
+   here so the page and the screenshot always match. */
+@media (prefers-color-scheme: dark) {
+  html:not(.js) {
+    color-scheme: dark;
+    --bg: #1c1916;
+    --bg-soft: #211c18;
+    --rail: #1e1a17;
+    --surface: #28221d;
+    --surface-raised: #302820;
+    --surface-hover: #3b3128;
+    --surface-inset: #241f1a;
+    --line: rgba(255, 255, 255, .1);
+    --line-strong: rgba(255, 255, 255, .18);
+    --text: #ededed;
+    --text-soft: #bcbcbc;
+    --muted: #a3a3a3;
+    --accent: #d3935c;
+    --accent-strong: #c08050;
+    --accent-ink: #28190f;
+    --danger: #ef8e82;
+    --success: #9acb9a;
+    --shadow: 0 16px 40px rgba(0, 0, 0, .2);
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -540,6 +567,8 @@ html:not(.js) .social-scroller::-webkit-scrollbar { display: block; }
 }
 .footer-bottom p + p { margin-top: 6px; }
 .site-footer-simple { padding: 20px 0; }
+.site-footer-simple .footer-inner { justify-content: flex-end; }
+.site-footer-simple .footer-inner + .footer-bottom { margin-top: 16px; }
 .site-footer-simple .footer-bottom { margin-top: 0; padding-top: 0; border-top: 0; }
 
 /* Prose pages */
@@ -738,6 +767,7 @@ html.theme-ready :is(
   .rail-tools { width: 100%; justify-content: space-between; }
   .social-card { flex-basis: min(200px, calc(100vw - 56px)); }
   .footer-inner { flex-direction: column; gap: 20px; }
+  .site-footer-simple .footer-inner { justify-content: flex-start; }
   .prose { padding-top: 44px; }
   .prose h1 { font-size: 30px; }
   .version-date { display: block; margin-top: 4px; white-space: normal; }

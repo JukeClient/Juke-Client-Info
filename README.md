@@ -18,7 +18,7 @@ Serve this folder over HTTP so the web manifest and `localStorage` behave as the
 py -m http.server 8000
 ```
 
-Then open <http://localhost:8000/index.html>.
+Then open `http://localhost:8000/index.html`.
 
 ## Trademarks
 
